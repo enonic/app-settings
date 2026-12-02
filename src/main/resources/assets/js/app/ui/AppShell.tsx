@@ -5,6 +5,7 @@ import { isSystemAdmin } from '../../shared/config';
 import { notifications } from '../../shared/notifications';
 import { SectionRail, type SectionRailItem } from '../../widgets/section-rail/SectionRail';
 import { SectionsEmpty } from '../../widgets/sections-empty/SectionsEmpty';
+import { SectionsHome } from '../../widgets/sections-home/SectionsHome';
 import { sectionPath } from '../model/section-path';
 import { lastSubPath, rememberSubPath } from '../model/section-paths';
 import { useActiveSection } from '../model/useActiveSection';
@@ -26,7 +27,7 @@ export function AppShell() {
 
   const discovery = useSectionExtensions();
   const { items } = discovery;
-  const { section: active, subPath } = useActiveSection();
+  const { slug, section: active, subPath } = useActiveSection();
 
   const empty = emptyReason(discovery);
 
@@ -56,7 +57,14 @@ export function AppShell() {
 
         {/* Not an `Outlet`: the sections outlive the route that reveals them. */}
         <main className="flex min-h-0 flex-1 flex-col">
-          {empty ? <SectionsEmpty reason={empty} hint={!isSystemAdmin()} /> : <SectionMounts />}
+          {empty ? (
+            <SectionsEmpty reason={empty} hint={!isSystemAdmin()} />
+          ) : (
+            <>
+              {slug === '' && <SectionsHome />}
+              <SectionMounts />
+            </>
+          )}
         </main>
       </div>
 

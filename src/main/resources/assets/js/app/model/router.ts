@@ -11,7 +11,7 @@ const rootRoute = createRootRoute({
   component: AppShell,
 });
 
-// Matches `/` so the router has something while discovery runs; `AppShell` redirects once it lands.
+// Matches `/`, the home page. No component: `AppShell` renders it, as it does the sections.
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/',

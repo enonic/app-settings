@@ -64,7 +64,7 @@ src/main/resources/
   i18n/phrases.properties
   assets/js/
     app/                shell, router, the host object, section mounting
-    widgets/            the rail, the mount slot, the empty state
+    widgets/            the rail, the mount slot, the home page, the empty state
     entities/extension/ discovery: the rows, their sorting and slugs, rediscovery on events
     shared/             api client, config, i18n, admin events, notifications, app state, sections
                         (the mount contract and `mountSection`), menu

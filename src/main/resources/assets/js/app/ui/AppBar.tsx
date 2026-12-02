@@ -1,15 +1,20 @@
 import { ThemeSwitcher } from '@enonic/ui-kit';
 
+import { useI18n } from '../../shared/i18n';
 import { useActiveSection } from '../model/useActiveSection';
 import { useDocumentTitle } from '../model/useDocumentTitle';
 
 const APP_BAR_NAME = 'AppBar';
 
 export function AppBar() {
-  const { section } = useActiveSection();
-  const title = section?.title ?? '';
+  const { slug, section } = useActiveSection();
 
-  useDocumentTitle(title);
+  const appName = useI18n('app.displayName');
+
+  const sectionTitle = section?.title ?? '';
+  const title = slug === '' ? appName : sectionTitle;
+
+  useDocumentTitle(sectionTitle);
 
   // ! pr-24 keeps the bar clear of the XP admin widgets, which float over its right end.
   return (
