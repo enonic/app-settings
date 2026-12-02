@@ -1,6 +1,6 @@
 # Provider facts — the apps that ship sections
 
-A provider ships one `AdminExtension` per section on `settings.section` and serves everything under
+A provider ships one `AdminExtension` per section on `admin.settings` and serves everything under
 its own extension prefix. `docs.md` § 2 is the contract; this is what implementing it looks like, per
 provider, read off `app-applications` `extensions` and `app-users` `extensions`. `host-facts.md` is
 the other side. The platform facts the providers verified are in `../platform-facts.md` § Admin

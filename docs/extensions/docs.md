@@ -3,7 +3,7 @@
 app-settings becomes a **shell** that discovers and hosts sections other apps provide. The
 Applications section moves back into app-applications, and Users/Groups/Roles/ID Providers move
 back into app-users — the existing applications, whose admin UI gets rewritten in the process.
-Each of those apps ships its sections as XP admin extensions on the `settings.section` interface,
+Each of those apps ships its sections as XP admin extensions on the `admin.settings` interface,
 which the shell discovers at runtime. After cutover the extension is the **only** entry point to a
 section — the old admin tools go, and no new standalone tools replace them.
 
@@ -84,7 +84,7 @@ to components from another — two copies means overlays silently lose their lay
 ### Discovery and mounting
 
 1. Provider ships one extension **per section**: `admin/extensions/<name>/` — descriptor
-   (`kind: AdminExtension`, `interfaces: ["settings.section"]`, `allow`,
+   (`kind: AdminExtension`, `interfaces: ["admin.settings"]`, `allow`,
    `config: {order, path, module}`), controller, and `<name>.svg` (the rail icon). A
    multi-section provider like app-users ships four descriptors backed by the same module: the host
    groups an app's rows and imports the first one's entry url for all of them, so the browser
@@ -92,10 +92,10 @@ to components from another — two copies means overlays silently lose their lay
    `config.module` names a sharing group within the app and is the opt-out — sections naming
    different values keep separate modules. Grouping never crosses an application, and the canonical
    row comes from the caller's own principal-filtered discovery, so its url is always readable.
-2. Host tool descriptor declares `interfaces: ["settings.section"]` and mounts
+2. Host tool descriptor declares `interfaces: ["admin.settings"]` and mounts
    `apis: ["admin:extension", "admin:events"]`, plus the core APIs sections need — today
    `server:app` for application lifecycle (see Data, core API mounts).
-3. Host asks `GET <extensionApi>?interface=settings.section` → rows of
+3. Host asks `GET <extensionApi>?interface=admin.settings` → rows of
    `{key, title, description, iconUrl, url, interfaces, config}` — **title localized by the
    platform** against the owning app's bundle, list pre-filtered by the caller's principals.
    `url`/`iconUrl` are relative to the API endpoint; concatenate.
@@ -287,8 +287,8 @@ What it does **not** remove:
 - **The host owns the contract** and the `settings.*` interface namespace; providers follow.
 - **v1: the types are `@enonic/ui-types`**, published as its first contract and imported by the host
   and every provider — no copies: the **generic** host↔mount contract (`mount`, `Host`, `Routed`,
-  `Readable`), with nothing hub-specific in it beyond `RoutedHost` naming what `settings.section`
-  hands over. Interface names (`settings.section`) and the hub's topic names are
+  `Readable`), with nothing hub-specific in it beyond `RoutedHost` naming what `admin.settings`
+  hands over. Interface names (`admin.settings`) and the hub's topic names are
   not exported — they live in documentation and in descriptors, so the package stays hub-agnostic and
   Content Studio can adopt the same contract with its own interface name and an extended host
   object.
@@ -296,7 +296,7 @@ What it does **not** remove:
 - **No runtime contract versioning.** A `contractVersion` handshake was considered and dropped as
   overkill: every provider is ours, so a contract change ships as a coordinated release of host
   and providers. If a provider we do not control ever appears, versioning comes back as a **new
-  interface name** (`settings.section.v2`) — incompatible guests are then simply not discovered,
+  interface name** (`admin.settings.v2`) — incompatible guests are then simply not discovered,
   which the platform itself enforces — not as a runtime check.
 - The object argument keeps the contract **additively extendable**: a new optional host-object
   member breaks nobody. Ideas parked here, none likely while the providers are 2–3 internal apps:
@@ -373,7 +373,7 @@ kind: 'AdminExtension'
 title:
   text: 'Users'
   i18n: 'section.users.title'
-interfaces: ['settings.section']
+interfaces: ['admin.settings']
 allow: ['role:system.user.admin']
 config:
   order: 20
@@ -425,7 +425,7 @@ export type Routed = {
   navigate(subPath: string, options?: NavigateOptions): void;
 };
 
-/** What `settings.section` hands a section. */
+/** What `admin.settings` hands a section. */
 export type RoutedHost = Host & Routed;
 
 export type MountOptions<H extends Host = Host> = {
@@ -440,7 +440,7 @@ export type Module<H extends Host = Host> = { mount: Mount<H> }; // a property: 
 ```
 
 `Host` is what every kind of mount gets; `Routed` is the capability a mount with a url segment adds,
-and each interface name fixes its host type — `settings.section` hands a `RoutedHost`. A future host
+and each interface name fixes its host type — `admin.settings` hands a `RoutedHost`. A future host
 whose mounts own no segment (a context panel, a dashboard) hands a `Host` extended with its own
 capability, and a section module written against `RoutedHost` is unaffected. Every member answers a
 question the guest cannot answer on its own, because the host owns the answer: where my data lives (`baseUrl`) and which section I am (`extension`), which language and theme (`locale`,

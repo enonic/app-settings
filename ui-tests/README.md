@@ -4,7 +4,7 @@ Browser tests of the Settings shell: WebdriverIO 10 + Mocha against a real XP wi
 Chrome driven over WebDriver.
 
 The suite depends on two things only: this app and the test application it deploys. The shell does
-not know which sections are installed — it shows whatever implements `settings.section` — so no
+not know which sections are installed — it shows whatever implements `admin.settings` — so no
 spec opens, names or calls a section of another application, and the specs pass with such sections
 in the rail and without them. What a section does inside its own screen is tested in the suite of
 the application that adds it.
@@ -41,7 +41,7 @@ empty rail or a closed section, and those two specs log in as accounts of the te
 `Test ADFS ID Provider` (`com.enonic.uitest:adfs-idprovider`, repository
 `enonic/uitest-adfs-provider`) brings what the specs run on:
 
-- three `settings.section` extensions — Test User, Test Group and Test Role Extension, in that
+- three `admin.settings` extensions — Test User, Test Group and Test Role Extension, in that
   order. The first is open to the application's admin role alone, the other two to its viewer role
   as well;
 - two fixed accounts, made when the application starts, so no spec creates or deletes one:

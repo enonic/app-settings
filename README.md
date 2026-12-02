@@ -9,7 +9,7 @@ from `app-applications`; Users, Groups, Roles and ID Providers come from `app-us
 the frame — the app bar, the section rail, the theme, notifications, the url — and renders nothing
 of a section itself.
 
-A section is an admin extension on the `settings.section` interface. How one is discovered, mounted,
+A section is an admin extension on the `admin.settings` interface. How one is discovered, mounted,
 routed and revoked is documented in [`docs/extensions/`](docs/extensions/docs.md).
 
 The app is a system app. Its admin tool is open to everyone who can reach XP admin; which sections a

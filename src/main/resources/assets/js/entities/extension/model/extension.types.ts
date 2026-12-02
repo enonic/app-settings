@@ -1,4 +1,4 @@
-/** A section another application contributes through the `settings.section` interface. */
+/** A section another application contributes through the `admin.settings` interface. */
 export type SectionExtension = {
   /** The descriptor key, `<app>:<name>`: the identity, and the tie-break when two sort equal. */
   key: string;

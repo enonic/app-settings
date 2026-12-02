@@ -2,7 +2,7 @@
 
 Enonic XP's Settings admin tool: the **shell** that discovers administration sections other
 applications provide and hosts them on one page. A section is an admin extension on the
-`settings.section` interface — app-applications ships Applications, app-users ships Users, Groups,
+`admin.settings` interface — app-applications ships Applications, app-users ships Users, Groups,
 Roles and ID Providers — and this app owns what they share: the app bar, the section rail, the
 theme, the toast stack, the url and the admin events hub topics. It renders nothing of a section
 itself. Single Gradle project, XP 8.2, TypeScript, Preact (React compat), Tailwind CSS v4,
