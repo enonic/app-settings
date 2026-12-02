@@ -40,32 +40,15 @@ export function AppShell() {
     rememberSubPath(active.slug, subPath);
   }
 
-  // Clicking the section you are in resets it; coming back to one restores where you left it.
-  const hrefOf = (section: SectionExtension): string =>
-    `#${sectionPath(section.slug, section.key === active?.key ? '' : lastSubPath(section.slug))}`;
-
-  const sections: SectionRailItem[] = items.map((section) => ({
-    key: section.key,
-    title: section.title,
-    iconUrl: section.iconUrl,
-    active: section.key === active?.key,
-    href: hrefOf(section),
-  }));
-
-  const homeSections: SectionsHomeItem[] = items.map((section) => ({
-    key: section.key,
-    title: section.title,
-    description: section.description,
-    iconUrl: section.iconUrl,
-    href: hrefOf(section),
-  }));
+  const railSections = items.map((section) => toRailItem(section, active?.key));
+  const homeSections = items.map((section) => toHomeItem(section, active?.key));
 
   return (
     <div
       data-component={APP_SHELL_NAME}
       className="bg-surface-primary text-main flex h-full overflow-hidden"
     >
-      <SectionRail sections={sections} homeHref="#/" />
+      <SectionRail sections={railSections} homeHref="#/" />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AppBar />
@@ -100,4 +83,31 @@ function emptyReason({ status, items }: SectionExtensionsState): 'none' | 'faile
   }
 
   return status === 'ready' && items.length === 0 ? 'none' : undefined;
+}
+
+// Clicking the section you are in resets it; coming back to one restores where you left it.
+function sectionHref({ slug }: SectionExtension, active: boolean): string {
+  return `#${sectionPath(slug, active ? '' : lastSubPath(slug))}`;
+}
+
+function toRailItem(section: SectionExtension, activeKey: string | undefined): SectionRailItem {
+  const active = section.key === activeKey;
+
+  return {
+    key: section.key,
+    title: section.title,
+    iconUrl: section.iconUrl,
+    active,
+    href: sectionHref(section, active),
+  };
+}
+
+function toHomeItem(section: SectionExtension, activeKey: string | undefined): SectionsHomeItem {
+  return {
+    key: section.key,
+    title: section.title,
+    description: section.description,
+    iconUrl: section.iconUrl,
+    href: sectionHref(section, section.key === activeKey),
+  };
 }

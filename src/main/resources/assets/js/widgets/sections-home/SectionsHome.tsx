@@ -21,19 +21,24 @@ export function SectionsHome({
   'data-component': componentName = SECTIONS_HOME_NAME,
 }: SectionsHomeProps) {
   return (
-    <ul data-component={componentName} className="flex flex-col px-5">
-      {sections.map(({ key, title, description, iconUrl, href }) => (
-        <li key={key}>
-          <SectionsHomeRow
-            sectionKey={key}
-            title={title}
-            description={description}
-            iconUrl={iconUrl}
-            href={href}
-          />
-        </li>
-      ))}
-    </ul>
+    <div
+      data-component={componentName}
+      className="bg-surface-neutral min-h-0 flex-1 overflow-y-auto p-5"
+    >
+      <ul className="mx-auto grid max-w-280 grid-cols-1 gap-x-10 lg:grid-cols-2">
+        {sections.map(({ key, title, description, iconUrl, href }) => (
+          <li key={key}>
+            <SectionsHomeRow
+              sectionKey={key}
+              title={title}
+              description={description}
+              iconUrl={iconUrl}
+              href={href}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 

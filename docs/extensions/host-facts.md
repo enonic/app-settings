@@ -88,6 +88,7 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   empty, beside the mounts, which stay hidden. The app bar titles it `app.displayName`; the document
   title is `app.tabTitle` alone. It lists the sections in the rail's order, one row each — icon,
   title, the descriptor's description where it has one — and a row links where the rail's item does.
+  Two columns from `lg` up, filled left to right and then down; one below. The page scrolls itself.
 - Anything in the tool url's own query string is merged into the router location by hash history
   and would reach every guest's `path`. No host feature may use it.
 
