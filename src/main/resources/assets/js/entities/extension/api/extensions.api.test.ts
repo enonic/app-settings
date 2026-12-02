@@ -53,7 +53,7 @@ describe('fetchSectionExtensions', () => {
 
     await fetchSectionExtensions();
 
-    expect(requested).toBe(`${BASE}?interface=settings.section`);
+    expect(requested).toBe(`${BASE}?interface=admin.settings`);
   });
 
   it('puts a separator in front of the descriptor key that arrives as `url`', async () => {

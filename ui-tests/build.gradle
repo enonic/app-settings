@@ -48,7 +48,7 @@ def configDir = "$xpHome/config"
 
 dependencies {
     distro "com.enonic.xp:enonic-xp-generic:$xpVersion@tgz"
-    // Test ADFS ID Provider (enonic/uitest-adfs-provider): three `settings.section` extensions of its
+    // Test ADFS ID Provider (enonic/uitest-adfs-provider): three `admin.settings` extensions of its
     // own and the two roles they are open to. downloadApps checks that the jar it got has them.
     apps 'com.enonic.uitest:adfs-idprovider:2.0.0-SNAPSHOT'
 }

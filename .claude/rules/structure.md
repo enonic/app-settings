@@ -113,7 +113,7 @@ own labels, which reach the kit through the `translate` handed to `I18nProvider`
 
 ## Sections
 
-**A section is not code in this app.** It is an admin extension on the `settings.section` interface,
+**A section is not code in this app.** It is an admin extension on the `admin.settings` interface,
 shipped by the app that owns it and discovered at runtime — `entities/extension` fetches the rows,
 `AppShell` builds the rail from them, and `SectionMounts` mounts each one into a shadow root. There
 is no section registry and no per-section route: `app/model/router.ts` holds one `$slug/$` template,

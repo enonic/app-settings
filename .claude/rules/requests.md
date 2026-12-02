@@ -11,7 +11,7 @@ paths:
 **An `api/` segment is the only place in the frontend that talks to the server** —
 `entities/<domain>/api/*.api.ts`. Nothing else calls `fetch`, and no component does I/O. The shell
 has one request of its own: discovery, `entities/extension/api/extensions.api.ts`, which reads the
-`admin:extension` api for the `settings.section` rows. Everything a section loads is the section's,
+`admin:extension` api for the `admin.settings` rows. Everything a section loads is the section's,
 over its own extension prefix, and never passes through here.
 
 Client code runs in the browser: it can only reach the server over HTTP. `/lib/xp/*` is available to

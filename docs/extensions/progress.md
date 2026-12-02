@@ -92,7 +92,7 @@ the same title runs in app-applications (#2322) and app-users (#2688). In the ho
   `notify(tone, message, {autoHide, lifetimeMs})` in place of a notification object, `extension` on
   the host instead of parsing `baseUrl`, `RoutedHost`, `Mount` and `Module` as the names.
   `Host` split into the base every mount gets and `Routed` (`path`, `navigate`), with
-  `RoutedHost = Host & Routed` as what `settings.section` hands over — so a host whose mounts own no
+  `RoutedHost = Host & Routed` as what `admin.settings` hands over — so a host whose mounts own no
   url segment can adopt the base unchanged. `visible: Readable<boolean>` added — the shell knows which section shows, and app-users had started
   watching the DOM for it; both providers' frames now read it off the host.
   `HUB_TOPICS` left `contract.ts` for `shared/admin-events/topics.ts`: the contract is types only
