@@ -22,7 +22,7 @@ export function AppBar() {
       data-component={APP_BAR_NAME}
       className="bg-surface-neutral border-bdr-soft flex h-15 shrink-0 items-center border-b py-2 pr-24 pl-5"
     >
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h1 className="text-lg font-semibold">{title}</h1>
 
       <ThemeSwitcher className="ml-auto" />
     </header>

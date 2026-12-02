@@ -70,6 +70,9 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   what the path does — the tool's name on `/`, nothing elsewhere.
 - Rail items are plain anchors: `#/<slug>` for the active section (reset), `#/<slug><last sub-path>`
   for the others.
+- The gear above them is an anchor to `#/`, labelled `nav.home`, and no item of the list: it takes no
+  active state, so nothing in the rail is highlighted on the home page. The rail carries no heading;
+  the page's `h1` is the app bar's title.
 
 ## Routing
 
@@ -99,9 +102,9 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
 - The shadow host carries `data-component="SectionMount"`, `data-section="<key>"` and, on the
   visible one, `data-status="active"` — a test picks a section by these, then queries inside its
   root with CSS (WebdriverIO's `shadow$`); XPath stops at the boundary. The shell's other parts
-  (`AppShell`, `AppBar`, `SectionRail` with a `SectionRailItem` + `data-section` per link,
-  `SectionsHome`, `SectionsEmpty`, `NotificationList`) are marked the same way, after Content Studio
-  and the providers.
+  (`AppShell`, `AppBar`, `SectionRail` with a `SectionRailHome` and a `SectionRailItem` +
+  `data-section` per link, `SectionsHome`, `SectionsEmpty`, `NotificationList`) are marked the same
+  way, after Content Studio and the providers.
 - `<html lang>` is the language the shell's own phrases resolved to (`resolvePhrasesLocale` in
   `lib/i18n.ts`, `en` when none matches). A mounted section inherits it unless it sets `lang` on
   its container.

@@ -1,4 +1,4 @@
-import { Tooltip } from '@enonic/ui';
+import { cn, Tooltip } from '@enonic/ui';
 import { Settings } from 'lucide-react';
 
 import { useI18n } from '../../shared/i18n';
@@ -14,10 +14,12 @@ export type SectionRailItem = {
 
 export type SectionRailProps = {
   sections: readonly SectionRailItem[];
+  homeHref: string;
   'data-component'?: string;
 };
 
 const SECTION_RAIL_NAME = 'SectionRail';
+const SECTION_RAIL_HOME_NAME = 'SectionRailHome';
 const SECTION_RAIL_ITEM_NAME = 'SectionRailItem';
 
 const ITEM_CLASS =
@@ -27,10 +29,11 @@ const ITEM_CLASS =
 
 export function SectionRail({
   sections,
+  homeHref,
   'data-component': componentName = SECTION_RAIL_NAME,
 }: SectionRailProps) {
   const railLabel = useI18n('nav.sections');
-  const appName = useI18n('app.displayName');
+  const homeLabel = useI18n('nav.home');
 
   return (
     <nav
@@ -38,9 +41,14 @@ export function SectionRail({
       aria-label={railLabel}
       className="bg-surface-neutral border-bdr-soft flex h-full w-15 shrink-0 flex-col items-center gap-10 border-r px-1.75 py-2.5"
     >
-      <Settings className="my-1.75 size-8 shrink-0" strokeWidth={1.5} aria-hidden />
-
-      <h1 className="text-base font-semibold text-nowrap [writing-mode:vertical-lr]">{appName}</h1>
+      <a
+        data-component={SECTION_RAIL_HOME_NAME}
+        href={homeHref}
+        aria-label={homeLabel}
+        className={cn(ITEM_CLASS, 'my-0.75 shrink-0')}
+      >
+        <Settings className="size-8" strokeWidth={1.5} aria-hidden />
+      </a>
 
       <div className="flex h-full flex-col justify-between">
         <ul className="flex flex-col items-center gap-2">

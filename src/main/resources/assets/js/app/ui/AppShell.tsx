@@ -50,7 +50,7 @@ export function AppShell() {
       data-component={APP_SHELL_NAME}
       className="bg-surface-primary text-main flex h-full overflow-hidden"
     >
-      <SectionRail sections={sections} />
+      <SectionRail sections={sections} homeHref="#/" />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AppBar />
