@@ -2,6 +2,7 @@ import { cn, Tooltip } from '@enonic/ui';
 import { Settings } from 'lucide-react';
 
 import { useI18n } from '../../shared/i18n';
+import { MaskIcon } from '../../shared/ui';
 
 /** One discovered section. The title arrives localized, so the rail resolves no phrase for it. */
 export type SectionRailItem = {
@@ -66,17 +67,7 @@ export function SectionRail({
                   data-status={active ? 'active' : undefined}
                   className={ITEM_CLASS}
                 >
-                  {/* Tinted, not inlined: the platform serves the icon as an image, and an svg
-                      drawn in `currentColor` resolves that to black inside an `img`. */}
-                  <span
-                    className="size-6 bg-current"
-                    style={{
-                      maskImage: `url("${iconUrl}")`,
-                      maskSize: 'contain',
-                      maskRepeat: 'no-repeat',
-                      maskPosition: 'center',
-                    }}
-                  />
+                  <MaskIcon url={iconUrl} className="size-6" />
                 </a>
               </Tooltip>
             </li>

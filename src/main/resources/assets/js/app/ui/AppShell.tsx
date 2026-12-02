@@ -1,11 +1,15 @@
 import { NotificationList } from '@enonic/ui-kit';
 
-import { useSectionExtensions, type SectionExtensionsState } from '../../entities/extension';
+import {
+  useSectionExtensions,
+  type SectionExtension,
+  type SectionExtensionsState,
+} from '../../entities/extension';
 import { isSystemAdmin } from '../../shared/config';
 import { notifications } from '../../shared/notifications';
 import { SectionRail, type SectionRailItem } from '../../widgets/section-rail/SectionRail';
 import { SectionsEmpty } from '../../widgets/sections-empty/SectionsEmpty';
-import { SectionsHome } from '../../widgets/sections-home/SectionsHome';
+import { SectionsHome, type SectionsHomeItem } from '../../widgets/sections-home/SectionsHome';
 import { sectionPath } from '../model/section-path';
 import { lastSubPath, rememberSubPath } from '../model/section-paths';
 import { useActiveSection } from '../model/useActiveSection';
@@ -37,12 +41,23 @@ export function AppShell() {
   }
 
   // Clicking the section you are in resets it; coming back to one restores where you left it.
+  const hrefOf = (section: SectionExtension): string =>
+    `#${sectionPath(section.slug, section.key === active?.key ? '' : lastSubPath(section.slug))}`;
+
   const sections: SectionRailItem[] = items.map((section) => ({
     key: section.key,
     title: section.title,
     iconUrl: section.iconUrl,
     active: section.key === active?.key,
-    href: `#${sectionPath(section.slug, section.key === active?.key ? '' : lastSubPath(section.slug))}`,
+    href: hrefOf(section),
+  }));
+
+  const homeSections: SectionsHomeItem[] = items.map((section) => ({
+    key: section.key,
+    title: section.title,
+    description: section.description,
+    iconUrl: section.iconUrl,
+    href: hrefOf(section),
   }));
 
   return (
@@ -61,7 +76,7 @@ export function AppShell() {
             <SectionsEmpty reason={empty} hint={!isSystemAdmin()} />
           ) : (
             <>
-              {slug === '' && <SectionsHome />}
+              {slug === '' && <SectionsHome sections={homeSections} />}
               <SectionMounts />
             </>
           )}

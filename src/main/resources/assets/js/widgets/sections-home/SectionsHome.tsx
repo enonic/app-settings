@@ -1,17 +1,39 @@
+import { SectionsHomeRow } from './SectionsHomeRow';
+
+/** One discovered section, as the home page lists it. */
+export type SectionsHomeItem = {
+  key: string;
+  title: string;
+  description?: string;
+  iconUrl: string;
+  href: string;
+};
+
 export type SectionsHomeProps = {
+  sections: readonly SectionsHomeItem[];
   'data-component'?: string;
 };
 
 const SECTIONS_HOME_NAME = 'SectionsHome';
 
-// TODO: [#247] Replace the placeholder with the list of the sections.
 export function SectionsHome({
+  sections,
   'data-component': componentName = SECTIONS_HOME_NAME,
 }: SectionsHomeProps) {
   return (
-    <div data-component={componentName} className="flex flex-1 items-center justify-center">
-      Hello world
-    </div>
+    <ul data-component={componentName} className="flex flex-col px-5">
+      {sections.map(({ key, title, description, iconUrl, href }) => (
+        <li key={key}>
+          <SectionsHomeRow
+            sectionKey={key}
+            title={title}
+            description={description}
+            iconUrl={iconUrl}
+            href={href}
+          />
+        </li>
+      ))}
+    </ul>
   );
 }
 

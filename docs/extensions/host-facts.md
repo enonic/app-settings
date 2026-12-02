@@ -55,8 +55,8 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
 - Sorted by `(order, key)`. Slug = `config.path` when it matches `[a-z0-9-]+` and is unclaimed, else
   the key, with a console warning; read per call, so a collision resolved differently after an
   install moves it.
-- Icons are painted as a CSS mask in the foreground colour: the platform serves an image, and an svg
-  in `currentColor` would come out black.
+- Icons are painted as a CSS mask in the foreground colour (`shared/ui/MaskIcon`): the platform
+  serves an image, and an svg in `currentColor` would come out black.
 - Rediscovery on `application` events `INSTALLED | UNINSTALLED | STARTED | STOPPED | UPDATED`,
   debounced 300 ms, and on every socket reconnect. It never shows "loading"; a failure sets
   `items: []`, and every mount goes with it.
@@ -86,7 +86,8 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   silently — with no section to list as well.
 - `/` is the home page (`widgets/sections-home/`): `AppShell` renders it when the first segment is
   empty, beside the mounts, which stay hidden. The app bar titles it `app.displayName`; the document
-  title is `app.tabTitle` alone.
+  title is `app.tabTitle` alone. It lists the sections in the rail's order, one row each — icon,
+  title, the descriptor's description where it has one — and a row links where the rail's item does.
 - Anything in the tool url's own query string is merged into the router location by hash history
   and would reach every guest's `path`. No host feature may use it.
 
@@ -103,8 +104,9 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   visible one, `data-status="active"` — a test picks a section by these, then queries inside its
   root with CSS (WebdriverIO's `shadow$`); XPath stops at the boundary. The shell's other parts
   (`AppShell`, `AppBar`, `SectionRail` with a `SectionRailHome` and a `SectionRailItem` +
-  `data-section` per link, `SectionsHome`, `SectionsEmpty`, `NotificationList`) are marked the same
-  way, after Content Studio and the providers.
+  `data-section` per link, `SectionsHome` with a `SectionsHomeRow` + `data-section` per link,
+  `SectionsEmpty`, `NotificationList`) are marked the same way, after Content Studio and the
+  providers.
 - `<html lang>` is the language the shell's own phrases resolved to (`resolvePhrasesLocale` in
   `lib/i18n.ts`, `en` when none matches). A mounted section inherits it unless it sets `lang` on
   its container.

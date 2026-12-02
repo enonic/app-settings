@@ -67,7 +67,7 @@ src/main/resources/
     widgets/            the rail, the mount slot, the home page, the empty state
     entities/extension/ discovery: the rows, their sorting and slugs, rediscovery on events
     shared/             api client, config, i18n, admin events, notifications, app state, sections
-                        (the mount contract and `mountSection`), menu
+                        (the mount contract and `mountSection`), menu, ui (`MaskIcon`)
 ```
 
 `ui-tests/` is a Gradle subproject and a pnpm project of its own: a WebdriverIO suite that unpacks an
