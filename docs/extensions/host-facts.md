@@ -66,13 +66,18 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
 - With nothing to mount the content area carries the state itself (`emptyReason` in `AppShell`,
   `widgets/sections-empty/`): `sections.empty` where discovery answered with no section — plus
   `sections.empty.hint` for a visitor who is not `system.admin` — and `sections.failed` where it could
-  not be asked. `loading` shows neither. The rail renders empty beside it; the app bar still says
-  what the path does — the tool's name on `/`, nothing elsewhere.
+  not be asked. `loading` shows neither. On `/` the home page carries it in place of its list, and
+  with no section an unknown path lands there; only a failure on another path shows it outside. The
+  rail keeps only its home item beside it; the app bar still says what the path does — the tool's
+  name on `/`, nothing elsewhere.
 - Rail items are plain anchors: `#/<slug>` for the active section (reset), `#/<slug><last sub-path>`
   for the others.
-- The gear above them is an anchor to `#/`, labelled `nav.home`, and no item of the list: it takes no
-  active state, so nothing in the rail is highlighted on the home page. The rail carries no heading;
-  the page's `h1` is the app bar's title.
+- The gear at the top is decoration. The home item sits at the bottom, apart from the list: an anchor
+  to `#/` with a house icon and the `nav.home` tooltip, active on the home page as an item is on its
+  section. On a short window the list scrolls on its own and the home item stays in view. The rail
+  carries no heading; the page's `h1` is the app bar's title.
+- Arrow keys, all four, `Home` and `End` move focus along the rail, the home item included; every
+  link stays in the tab order as well.
 
 ## Routing
 
@@ -89,6 +94,11 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   title is `app.tabTitle` alone. It lists the sections in the rail's order, one row each — icon,
   title, the descriptor's description where it has one — and a row links where the rail's item does.
   Two columns from `lg` up, filled left to right and then down; one below. The page scrolls itself.
+- On the home page, pointing at or focusing a row draws its rail item as hovered, and the other way
+  round; never as active. Pointer and focus are held apart, the pointer winning, so leaving with
+  one keeps what the other shows. Up and down move focus within a column of
+  the grid in its current column count; left and right follow the reading order, wrapping to the
+  next or previous row. `Home` and `End` go to its ends.
 - Anything in the tool url's own query string is merged into the router location by hash history
   and would reach every guest's `path`. No host feature may use it.
 

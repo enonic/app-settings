@@ -1,4 +1,5 @@
 import { NotificationList } from '@enonic/ui-kit';
+import { useCallback, useState } from 'preact/hooks';
 
 import {
   useSectionExtensions,
@@ -33,36 +34,53 @@ export function AppShell() {
   const { items } = discovery;
   const { slug, section: active, subPath } = useActiveSection();
 
+  const [highlight, setHighlight] = useState<Highlight>({});
+
+  // ? Stable: the home page clears the highlight in an effect cleanup keyed on it.
+  const handleHighlight = useCallback((source: keyof Highlight, key: string | undefined) => {
+    setHighlight((current) => ({ ...current, [source]: key }));
+  }, []);
+
   const empty = emptyReason(discovery);
+  const home = slug === '';
+  const highlightedKey = home ? (highlight.pointer ?? highlight.focus) : undefined;
+  const emptyState = empty ? <SectionsEmpty reason={empty} hint={!isSystemAdmin()} /> : undefined;
 
   // Recorded during render, like the visited set: the rail is built from it in this same pass.
   if (active != null) {
     rememberSubPath(active.slug, subPath);
   }
 
-  const railSections = items.map((section) => toRailItem(section, active?.key));
-  const homeSections = items.map((section) => toHomeItem(section, active?.key));
+  const railSections = items.map((section) => toRailItem(section, active?.key, highlightedKey));
+  const homeSections = home ? items.map(toHomeItem) : [];
 
   return (
     <div
       data-component={APP_SHELL_NAME}
       className="bg-surface-primary text-main flex h-full overflow-hidden"
     >
-      <SectionRail sections={railSections} homeHref="#/" />
+      <SectionRail
+        sections={railSections}
+        homeHref="#/"
+        homeActive={home}
+        onHighlight={home ? handleHighlight : undefined}
+      />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <AppBar />
 
         {/* Not an `Outlet`: the sections outlive the route that reveals them. */}
         <main className="flex min-h-0 flex-1 flex-col">
-          {empty ? (
-            <SectionsEmpty reason={empty} hint={!isSystemAdmin()} />
-          ) : (
-            <>
-              {slug === '' && <SectionsHome sections={homeSections} />}
-              <SectionMounts />
-            </>
+          {home && (
+            <SectionsHome
+              sections={homeSections}
+              placeholder={emptyState}
+              highlightedKey={highlightedKey}
+              onHighlight={handleHighlight}
+            />
           )}
+          {!home && emptyState}
+          <SectionMounts />
         </main>
       </div>
 
@@ -77,6 +95,11 @@ AppShell.displayName = APP_SHELL_NAME;
 // * Internal
 //
 
+type Highlight = {
+  pointer?: string;
+  focus?: string;
+};
+
 function emptyReason({ status, items }: SectionExtensionsState): 'none' | 'failed' | undefined {
   if (status === 'error') {
     return 'failed';
@@ -90,7 +113,11 @@ function sectionHref({ slug }: SectionExtension, active: boolean): string {
   return `#${sectionPath(slug, active ? '' : lastSubPath(slug))}`;
 }
 
-function toRailItem(section: SectionExtension, activeKey: string | undefined): SectionRailItem {
+function toRailItem(
+  section: SectionExtension,
+  activeKey: string | undefined,
+  highlightedKey: string | undefined,
+): SectionRailItem {
   const active = section.key === activeKey;
 
   return {
@@ -98,16 +125,17 @@ function toRailItem(section: SectionExtension, activeKey: string | undefined): S
     title: section.title,
     iconUrl: section.iconUrl,
     active,
+    highlighted: section.key === highlightedKey,
     href: sectionHref(section, active),
   };
 }
 
-function toHomeItem(section: SectionExtension, activeKey: string | undefined): SectionsHomeItem {
+function toHomeItem(section: SectionExtension): SectionsHomeItem {
   return {
     key: section.key,
     title: section.title,
     description: section.description,
     iconUrl: section.iconUrl,
-    href: sectionHref(section, section.key === activeKey),
+    href: sectionHref(section, false),
   };
 }

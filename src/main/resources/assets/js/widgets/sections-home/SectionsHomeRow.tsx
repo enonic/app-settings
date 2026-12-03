@@ -8,6 +8,8 @@ export type SectionsHomeRowProps = {
   description?: string;
   iconUrl: string;
   href: string;
+  highlighted?: boolean;
+  onHighlight?: (source: 'pointer' | 'focus', key: string | undefined) => void;
   'data-component'?: string;
 };
 
@@ -20,6 +22,8 @@ export function SectionsHomeRow({
   description,
   iconUrl,
   href,
+  highlighted = false,
+  onHighlight,
   'data-component': componentName = SECTIONS_HOME_ROW_NAME,
 }: SectionsHomeRowProps) {
   // A plain anchor, as the rail's items are: the href may carry a remembered sub-path.
@@ -27,8 +31,13 @@ export function SectionsHomeRow({
     <a
       data-component={componentName}
       data-section={sectionKey}
+      data-highlighted={highlighted || undefined}
       href={href}
-      className="border-bdr-soft focus-visible:ring-ring flex items-center gap-5 border-b px-2 py-4 outline-none focus-visible:ring-2"
+      onPointerEnter={() => onHighlight?.('pointer', sectionKey)}
+      onPointerLeave={() => onHighlight?.('pointer', undefined)}
+      onFocus={() => onHighlight?.('focus', sectionKey)}
+      onBlur={() => onHighlight?.('focus', undefined)}
+      className="border-bdr-soft hover:bg-surface-neutral-hover data-highlighted:bg-surface-neutral-hover focus-visible:ring-ring flex items-center gap-5 border-b px-2 py-4 transition-colors outline-none focus-visible:ring-2"
     >
       <MaskIcon url={iconUrl} className="size-8 shrink-0" />
 
