@@ -42,7 +42,8 @@ describe("shared.module.access.spec - the sections of one application share one 
     assert.ok(OPEN.length >= 2, 'Two test sections should be open to the viewer');
     // 2. Log in as the fixed account holding 'Test Provider App' and open the Settings app.
     const menuSectionsRail = await settingsUtils.navigateToSettingsApp(appConst.ACCOUNT.VIEWER);
-    await shellChecks.assertFirstSectionIsShown();
+    // The home page lists what the rail lists, so the check of the rail below holds for both.
+    await shellChecks.assertHomeIsShown();
     await settingsUtils.saveScreenshot('viewer_rail');
     // 3. Verify the rail: the open sections in their order, the closed one missing.
     assert.deepEqual(
@@ -79,11 +80,11 @@ describe("shared.module.access.spec - the sections of one application share one 
     }
   });
 
-  it('GIVEN the viewer account is logged in WHEN the url of the section open to the admin role alone has been opened THEN the first section of the rail should be opened instead AND the closed section should not be mounted', async () => {
+  it('GIVEN the viewer account is logged in WHEN the url of the section open to the admin role alone has been opened THEN the home page should be opened instead AND the closed section should not be mounted', async () => {
     for (const section of CLOSED) {
       await settingsUtils.openSettingsByHash(`#/${section.path}`);
-      const first = await shellChecks.assertFirstSectionIsShown();
-      assert.notEqual(first, section.title);
+      const listed = await shellChecks.assertHomeIsShown(appConst.HOME.HASH);
+      assert.ok(!listed.includes(section.title), `'${section.title}' should not be listed`);
     }
     await assertClosedSectionsAreAbsent();
     await settingsUtils.saveScreenshot('viewer_closed_section_url');
