@@ -255,7 +255,7 @@ What it does **not** remove:
 - Slug from `config.path`; key is the identity, path is cosmetic; on collision the loser (by
   `(order, key)` — deterministic) falls back to its full key as segment, with a warning.
 - Deep link before discovery resolves: hold the pending path, resolve after; unknown section →
-  redirect to the first available, silently.
+  redirect to the home page (`/`), silently.
 - Host remembers the last subPath per section and restores it on return; clicking the active rail
   icon resets to the section root. `document.title` is set by the host from the section title.
 

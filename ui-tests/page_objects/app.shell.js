@@ -1,11 +1,11 @@
 const Page = require('./page');
 const appConst = require('../libs/app_const');
 
-// What the shell renders around the sections, all light DOM: the app bar with the active section's
-// title and the theme switcher, and one SectionMount per section visited - the visible one carries
+// What the shell renders around the sections, all light DOM: the app bar with the title of the page
+// shown and the theme switcher, and one SectionMount per section visited - the visible one carries
 // data-status='active', the others stay mounted in a wrapper with display: none.
 const XPATH = {
-  appBarTitle: "//header[@data-component='AppBar']//h2",
+  appBarTitle: "//header[@data-component='AppBar']//h1",
   themeSwitcher: "//header[@data-component='AppBar']//button[@data-component='ThemeSwitcher']",
 };
 
@@ -26,17 +26,23 @@ class AppShell extends Page {
     }
   }
 
-  // The title in the app bar: the active section's.
+  // The title in the app bar: the active section's, or the app's own name on the home page.
   async getAppBarTitle() {
     const title = await this.findElement(XPATH.appBarTitle);
     return (await title.getText()).trim();
+  }
+
+  // Moves the pointer over the title in the app bar: off the rail and off the page under the bar.
+  async hoverAppBarTitle() {
+    const title = await this.findElement(XPATH.appBarTitle);
+    await title.moveTo();
   }
 
   waitForAppBarTitle(expected, ms) {
     return this.waitForValue('The app bar title', () => this.getAppBarTitle(), expected, ms);
   }
 
-  // The browser tab: 'XP Settings / <section>'.
+  // The browser tab: 'XP Settings / <section>', or 'XP Settings' alone on the home page.
   waitForDocumentTitle(expected, ms) {
     return this.waitForValue('The browser tab title', () => this.getTitle(), expected, ms);
   }

@@ -26,11 +26,15 @@ export function SectionsEmpty({
     <div
       data-component={componentName}
       role={failed ? 'alert' : 'status'}
-      className="flex flex-1 flex-col items-center justify-center gap-2 px-5 text-center"
+      className="flex flex-1 flex-col items-center justify-center gap-3 px-5 text-center"
     >
-      <p className="text-subtle text-base">{failed ? failedMessage : noneMessage}</p>
+      <p className="text-main max-w-120 text-2xl leading-snug font-semibold">
+        {failed ? failedMessage : noneMessage}
+      </p>
 
-      {!failed && hint && <p className="text-subtle text-sm">{hintMessage}</p>}
+      {!failed && hint && (
+        <p className="text-subtle max-w-120 text-lg leading-relaxed">{hintMessage}</p>
+      )}
     </div>
   );
 }
