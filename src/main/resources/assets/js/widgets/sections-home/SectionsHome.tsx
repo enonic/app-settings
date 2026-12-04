@@ -1,3 +1,4 @@
+import { cn } from '@enonic/ui';
 import { useEffect, useRef } from 'preact/hooks';
 import type { ReactNode } from 'react';
 
@@ -25,6 +26,9 @@ export type SectionsHomeProps = {
 };
 
 const SECTIONS_HOME_NAME = 'SectionsHome';
+
+// ? One column of the two-column grid, centred: (280 - the gap of 10) / 2, so a lone row keeps its width.
+const SINGLE_ROW_CLASS = 'max-w-135';
 
 export function SectionsHome({
   sections,
@@ -65,7 +69,10 @@ export function SectionsHome({
         <ul
           ref={listRef}
           onKeyDown={handleKeyDown}
-          className="mx-auto grid w-full max-w-280 grid-cols-1 gap-x-10 lg:grid-cols-2"
+          className={cn(
+            'mx-auto grid w-full grid-cols-1 gap-x-10',
+            sections.length > 1 ? 'max-w-280 lg:grid-cols-2' : SINGLE_ROW_CLASS,
+          )}
         >
           {sections.map(({ key, title, description, iconUrl, href }) => (
             <li key={key}>

@@ -1,4 +1,4 @@
-import { cn, Tooltip } from '@enonic/ui';
+import { Tooltip } from '@enonic/ui';
 import { House, Settings } from 'lucide-react';
 
 import { useI18n } from '../../shared/i18n';
@@ -56,47 +56,46 @@ export function SectionRail({
     >
       <Settings className="my-1.75 size-8 shrink-0" strokeWidth={1.5} aria-hidden />
 
-      <div className="flex min-h-0 flex-1 flex-col justify-between gap-2">
-        <ul className="flex min-h-0 [scrollbar-width:none] flex-col items-center gap-2 overflow-y-auto p-0.5">
-          {sections.map(({ key, title, iconUrl, href, active, highlighted = false }) => (
-            <li key={key}>
-              <Tooltip value={title} side="right" delay={300}>
-                {/* A plain anchor: hash history routes it, and a remembered sub-path carries search
-                    params, which a splat param cannot. */}
-                <a
-                  data-component={SECTION_RAIL_ITEM_NAME}
-                  data-section={key}
-                  href={href}
-                  aria-label={title}
-                  aria-current={active ? 'page' : undefined}
-                  data-status={active ? 'active' : undefined}
-                  data-highlighted={highlighted || undefined}
-                  onPointerEnter={() => onHighlight?.('pointer', key)}
-                  onPointerLeave={() => onHighlight?.('pointer', undefined)}
-                  onFocus={() => onHighlight?.('focus', key)}
-                  onBlur={() => onHighlight?.('focus', undefined)}
-                  className={ITEM_CLASS}
-                >
-                  <MaskIcon url={iconUrl} className="size-6" />
-                </a>
-              </Tooltip>
-            </li>
-          ))}
-        </ul>
-
-        <Tooltip value={homeLabel} side="right" delay={300}>
-          <a
-            data-component={SECTION_RAIL_HOME_NAME}
-            href={homeHref}
-            aria-label={homeLabel}
-            aria-current={homeActive ? 'page' : undefined}
-            data-status={homeActive ? 'active' : undefined}
-            className={cn(ITEM_CLASS, 'shrink-0')}
-          >
-            <House className="size-6" strokeWidth={1.5} aria-hidden />
-          </a>
-        </Tooltip>
-      </div>
+      <ul className="flex min-h-0 [scrollbar-width:none] flex-col items-center gap-2 overflow-y-auto p-0.5">
+        <li>
+          <Tooltip value={homeLabel} side="right" delay={300}>
+            <a
+              data-component={SECTION_RAIL_HOME_NAME}
+              href={homeHref}
+              aria-label={homeLabel}
+              aria-current={homeActive ? 'page' : undefined}
+              data-status={homeActive ? 'active' : undefined}
+              className={ITEM_CLASS}
+            >
+              <House className="size-6" strokeWidth={1.5} aria-hidden />
+            </a>
+          </Tooltip>
+        </li>
+        {sections.map(({ key, title, iconUrl, href, active, highlighted = false }) => (
+          <li key={key}>
+            <Tooltip value={title} side="right" delay={300}>
+              {/* A plain anchor: hash history routes it, and a remembered sub-path carries search
+                  params, which a splat param cannot. */}
+              <a
+                data-component={SECTION_RAIL_ITEM_NAME}
+                data-section={key}
+                href={href}
+                aria-label={title}
+                aria-current={active ? 'page' : undefined}
+                data-status={active ? 'active' : undefined}
+                data-highlighted={highlighted || undefined}
+                onPointerEnter={() => onHighlight?.('pointer', key)}
+                onPointerLeave={() => onHighlight?.('pointer', undefined)}
+                onFocus={() => onHighlight?.('focus', key)}
+                onBlur={() => onHighlight?.('focus', undefined)}
+                className={ITEM_CLASS}
+              >
+                <MaskIcon url={iconUrl} className="size-6" />
+              </a>
+            </Tooltip>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 }

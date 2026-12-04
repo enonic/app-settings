@@ -72,10 +72,10 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   name on `/`, nothing elsewhere.
 - Rail items are plain anchors: `#/<slug>` for the active section (reset), `#/<slug><last sub-path>`
   for the others.
-- The gear at the top is decoration. The home item sits at the bottom, apart from the list: an anchor
-  to `#/` with a house icon and the `nav.home` tooltip, active on the home page as an item is on its
-  section. On a short window the list scrolls on its own and the home item stays in view. The rail
-  carries no heading; the page's `h1` is the app bar's title.
+- The gear at the top is decoration. The home item is the first of the list, before the sections: an
+  anchor to `#/` with a house icon and the `nav.home` tooltip, active on the home page as an item is
+  on its section. On a short window the list scrolls on its own. The rail carries no heading; the
+  page's `h1` is the app bar's title.
 - Arrow keys, all four, `Home` and `End` move focus along the rail, the home item included; every
   link stays in the tab order as well.
 
@@ -93,7 +93,8 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   empty, beside the mounts, which stay hidden. The app bar titles it `app.displayName`; the document
   title is `app.tabTitle` alone. It lists the sections in the rail's order, one row each — icon,
   title, the descriptor's description where it has one — and a row links where the rail's item does.
-  Two columns from `lg` up, filled left to right and then down; one below. The page scrolls itself.
+  Two columns from `lg` up, filled left to right and then down; one below, and one centred at a
+  column's width when there is a single section. The page scrolls itself.
 - On the home page, pointing at or focusing a row draws its rail item as hovered, and the other way
   round; never as active. Pointer and focus are held apart, the pointer winning, so leaving with
   one keeps what the other shows. Up and down move focus within a column of
