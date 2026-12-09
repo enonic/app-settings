@@ -1,9 +1,10 @@
 const Page = require('./page');
 const appConst = require('../libs/app_const');
 
-// What the shell shows in the content area when there is no section to mount (SectionsEmpty): the
-// message - 'No administration applications', or that they could not be listed - and, under it, a
-// hint for a visitor who is not an administrator. Light DOM, the shell's own, so XPath serves it.
+// What the shell shows when there is no section to mount (SectionsEmpty), on the home page in place
+// of its list: the message - 'No administration applications', or that they could not be listed -
+// and, under it, a hint for a visitor who is not an administrator. Light DOM, the shell's own, so
+// XPath serves it.
 const XPATH = {
   container: "//div[@data-component='SectionsEmpty']",
   message: "//div[@data-component='SectionsEmpty']/p[1]",

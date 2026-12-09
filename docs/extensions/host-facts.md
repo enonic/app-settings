@@ -55,8 +55,8 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
 - Sorted by `(order, key)`. Slug = `config.path` when it matches `[a-z0-9-]+` and is unclaimed, else
   the key, with a console warning; read per call, so a collision resolved differently after an
   install moves it.
-- Icons are painted as a CSS mask in the foreground colour: the platform serves an image, and an svg
-  in `currentColor` would come out black.
+- Icons are painted as a CSS mask in the foreground colour (`shared/ui/MaskIcon`): the platform
+  serves an image, and an svg in `currentColor` would come out black.
 - Rediscovery on `application` events `INSTALLED | UNINSTALLED | STARTED | STOPPED | UPDATED`,
   debounced 300 ms, and on every socket reconnect. It never shows "loading"; a failure sets
   `items: []`, and every mount goes with it.
@@ -66,9 +66,18 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
 - With nothing to mount the content area carries the state itself (`emptyReason` in `AppShell`,
   `widgets/sections-empty/`): `sections.empty` where discovery answered with no section — plus
   `sections.empty.hint` for a visitor who is not `system.admin` — and `sections.failed` where it could
-  not be asked. `loading` shows neither. The rail and the app bar render empty beside it.
+  not be asked. `loading` shows neither. On `/` the home page carries it in place of its list, and
+  with no section an unknown path lands there; only a failure on another path shows it outside. The
+  rail keeps only its home item beside it; the app bar still says what the path does — the tool's
+  name on `/`, nothing elsewhere.
 - Rail items are plain anchors: `#/<slug>` for the active section (reset), `#/<slug><last sub-path>`
   for the others.
+- The gear at the top is decoration. The home item is the first of the list, before the sections: an
+  anchor to `#/` with a house icon and the `nav.home` tooltip, active on the home page as an item is
+  on its section. On a short window the list scrolls on its own. The rail carries no heading; the
+  page's `h1` is the app bar's title.
+- Arrow keys, all four, `Home` and `End` move focus along the rail, the home item included; every
+  link stays in the tab order as well.
 
 ## Routing
 
@@ -78,8 +87,19 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   `router.history.location` raw, never from the router's re-serialized state. In the url a `%`
   becomes `%25` and a `#` becomes `%23`; the read undoes both. `/users` does not answer for
   `/users-admin`.
-- Remembered per slug for the session. An unknown slug — `/` included — goes to the first section
-  once discovery has landed, silently.
+- Remembered per slug for the session. An unknown slug goes to `/` once discovery has landed,
+  silently — with no section to list as well.
+- `/` is the home page (`widgets/sections-home/`): `AppShell` renders it when the first segment is
+  empty, beside the mounts, which stay hidden. The app bar titles it `app.displayName`; the document
+  title is `app.tabTitle` alone. It lists the sections in the rail's order, one row each — icon,
+  title, the descriptor's description where it has one — and a row links where the rail's item does.
+  Two columns from `lg` up, filled left to right and then down; one below, and one centred at a
+  column's width when there is a single section. The page scrolls itself.
+- On the home page, pointing at or focusing a row draws its rail item as hovered, and the other way
+  round; never as active. Pointer and focus are held apart, the pointer winning, so leaving with
+  one keeps what the other shows. Up and down move focus within a column of
+  the grid in its current column count; left and right follow the reading order, wrapping to the
+  next or previous row. `Home` and `End` go to its ends.
 - Anything in the tool url's own query string is merged into the router location by hash history
   and would reach every guest's `path`. No host feature may use it.
 
@@ -95,7 +115,8 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
 - The shadow host carries `data-component="SectionMount"`, `data-section="<key>"` and, on the
   visible one, `data-status="active"` — a test picks a section by these, then queries inside its
   root with CSS (WebdriverIO's `shadow$`); XPath stops at the boundary. The shell's other parts
-  (`AppShell`, `AppBar`, `SectionRail` with a `SectionRailItem` + `data-section` per link,
+  (`AppShell`, `AppBar`, `SectionRail` with a `SectionRailHome` and a `SectionRailItem` +
+  `data-section` per link, `SectionsHome` with a `SectionsHomeRow` + `data-section` per link,
   `SectionsEmpty`, `NotificationList`) are marked the same way, after Content Studio and the
   providers.
 - `<html lang>` is the language the shell's own phrases resolved to (`resolvePhrasesLocale` in

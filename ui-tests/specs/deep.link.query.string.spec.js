@@ -54,9 +54,9 @@ describe("deep.link.query.string.spec - a deep link '#/<section>/<sub-path>?<que
   });
 
   // The query string belongs to the section it was typed for: with no such section it goes with
-  // the path, and the first section is opened at its own root.
-  it('GIVEN SU is logged in WHEN the Settings app has been loaded at a path no section answers to, with a query string THEN the first section of the rail should be opened at its root', async () => {
+  // the path, and the home page is opened without it.
+  it('GIVEN SU is logged in WHEN the Settings app has been loaded at a path no section answers to, with a query string THEN the home page should be opened without the query string', async () => {
     await settingsUtils.openSettingsByHash(`#/no-such-section${QUERY}`);
-    await shellChecks.assertFirstSectionIsShown();
+    await shellChecks.assertHomeIsShown(appConst.HOME.HASH);
   });
 });

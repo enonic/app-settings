@@ -5,7 +5,7 @@ import { router } from './router';
 import { readSubPath } from './section-path';
 
 export type ActiveSection = {
-  /** The first path segment, whether or not a section answers to it. */
+  /** The first path segment, whether or not a section answers to it; empty on the home page. */
   slug: string;
   section: SectionExtension | undefined;
   /** Where inside that section the url is, search params included. */
