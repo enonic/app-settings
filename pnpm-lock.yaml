@@ -56,8 +56,8 @@ importers:
         specifier: 8.1.4
         version: 8.1.4
       '@enonic-types/lib-asset':
-        specifier: 2.0.1
-        version: 2.0.1
+        specifier: 2.1.0
+        version: 2.1.0
       '@enonic-types/lib-auth':
         specifier: 8.1.4
         version: 8.1.4
@@ -127,8 +127,8 @@ packages:
   '@enonic-types/lib-admin@8.1.4':
     resolution: {integrity: sha512-r8S3mK+UXwzBdfOWEsJM9u7Fpn2N6E5w6zOCSfkjEzwDxF+NaYpN7p1HG/Dy/PXeV8puqJOBSFQS1wrR3aQDsQ==}
 
-  '@enonic-types/lib-asset@2.0.1':
-    resolution: {integrity: sha512-+FDCVxM3oy+wGUGyyzsl0QC429CzfCqps9Kn6zehBW3HwB+bABig9jvUHdIBSPnoLBbssoG0ycR0LNn2MKQBnw==}
+  '@enonic-types/lib-asset@2.1.0':
+    resolution: {integrity: sha512-tdLZb6NKKmx3ZyIiUoWD979G3usStStCGtXdwUQS7E3dZBHGInfF2x1cGYyKBF1cF3Fe0+E+dPhYDnjQk0SAiA==}
 
   '@enonic-types/lib-auth@8.1.4':
     resolution: {integrity: sha512-s7WBZV0PWyszSAadDwDt4UDlb1KNt3b+XgO6doe4ANA21xGqsfkWowSEkOXMsxd1nDERF5w5mLDoxFW3k0u3Yg==}
@@ -1473,10 +1473,12 @@ packages:
   yuku-core@0.19.0:
     resolution: {integrity: sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.19.0:
     resolution: {integrity: sha512-XrBh9ZiQK5mJVRxZBAvD6LwRyAYrK3MFtH3+onyuxFL5hFD44EC3QOmIC1FjTj6H2MMwq46/NAI+NZxLZPZgxg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
 snapshots:
 
@@ -1502,7 +1504,7 @@ snapshots:
     dependencies:
       '@enonic-types/core': 8.1.4
 
-  '@enonic-types/lib-asset@2.0.1':
+  '@enonic-types/lib-asset@2.1.0':
     dependencies:
       '@enonic-types/core': 8.1.4
 
