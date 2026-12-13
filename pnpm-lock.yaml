@@ -14,10 +14,10 @@ importers:
     dependencies:
       '@enonic/ui':
         specifier: ^1.7.1
-        version: 1.7.1(@radix-ui/react-slot@1.5.0(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0)
+        version: 1.7.1(@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0)
       '@enonic/ui-kit':
         specifier: 0.7.0
-        version: 0.7.0(@enonic/ui@1.7.1(@radix-ui/react-slot@1.5.0(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0))(@types/react@19.3.3)(neverthrow@8.2.0)(preact@10.29.8)
+        version: 0.7.0(@enonic/ui@1.7.1(@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0))(@types/react@19.3.3)(neverthrow@8.2.0)(preact@10.29.8)
       '@enonic/ui-utils':
         specifier: 0.7.0
         version: 0.7.0(neverthrow@8.2.0)
@@ -25,8 +25,8 @@ importers:
         specifier: ^1.1.1
         version: 1.1.1(nanostores@1.5.5)(preact@10.29.8)
       '@radix-ui/react-slot':
-        specifier: ^1.5.0
-        version: 1.5.0(@types/react@19.3.3)
+        specifier: ^1.5.3
+        version: 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)
       '@tanstack/react-router':
         specifier: ^1.170.46
         version: 1.170.46
@@ -34,8 +34,8 @@ importers:
         specifier: ^12.0.4
         version: 12.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)
       lucide-react:
-        specifier: ^1.86.0
-        version: 1.86.0(@types/react@19.3.3)
+        specifier: ^1.89.0
+        version: 1.89.0(@types/react@19.3.3)
       nanostores:
         specifier: ^1.5.5
         version: 1.5.5
@@ -465,8 +465,8 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@radix-ui/react-compose-refs@1.1.5':
-    resolution: {integrity: sha512-+48PbAAbq3didjJxa+OaWY2ZwgAKsNiRGyeHKszblZMQ+kcpd9pAaT11cMkGEie0vsOi3QdeTE6d5Fe3Gn61kA==}
+  '@radix-ui/react-compose-refs@1.1.7':
+    resolution: {integrity: sha512-e6g9aoeXgkZmhXjQAgEYEfZp9Pn7xu/RquJI2SkR+QvAZy6rMP2zUcZJOXcmzAL2/arwQrx69L+3KfkJsqNG7Q==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
@@ -474,13 +474,30 @@ packages:
       '@types/react':
         optional: true
 
-  '@radix-ui/react-slot@1.5.0':
-    resolution: {integrity: sha512-tyYd9ddPXAysAbdbD9eYxgwpCSv6f3PncqVSNKQFSR5lcJVLz3cb/pANDoYrLiHBpXv7skortyUgGUWsYuPPFQ==}
+  '@radix-ui/react-slot@1.5.3':
+    resolution: {integrity: sha512-PUCzX7PM79VFt+jMLiZGZc6zUYrslrWvUt6aqDZJmH8/5Jlt4rio6ctY7IReD3Uyjn8wW11xorBuwX8bvbxL1Q==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
     peerDependenciesMeta:
       '@types/react':
+        optional: true
+
+  '@radix-ui/utils@0.0.5':
+    resolution: {integrity: sha512-oWD8ir4kwvjnW3Qk6NJLRSYxnzZeQWuLX1uGu5X3RR3IXMoGIGRipKLoVAXpYE0AGjZIs3rIQI/LTjN+7/ZmeA==}
+    peerDependencies:
+      '@types/react': '*'
+      '@types/react-dom': '*'
+      react: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+      react-dom: ^16.8 || ^17.0 || ^18.0 || ^19.0 || ^19.0.0-rc
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      '@types/react-dom':
+        optional: true
+      react:
+        optional: true
+      react-dom:
         optional: true
 
   '@rollup/rollup-linux-x64-gnu@4.62.2':
@@ -1218,8 +1235,8 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
-  lucide-react@1.86.0:
-    resolution: {integrity: sha512-sz3CEWXJFforErVZRHQ6mRG0v7DNHt/mW9eFwb+aURJQN963zxloYr+Qeqr2yQJeKopxVPZHQmAb2esyXG05Fw==}
+  lucide-react@1.89.0:
+    resolution: {integrity: sha512-yBHSg1Axuap6ebaiCNd88ZRE8hEIGyRYiX/4WdXf4bTT5kx/OkDyoILBpB1HaNuA5YvrZXH3A42aeK85mAxV9A==}
     peerDependencies:
       '@types/react': '*'
       react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
@@ -1473,10 +1490,12 @@ packages:
   yuku-core@0.19.0:
     resolution: {integrity: sha512-kYK9e1XdfirNhkipzW0wmMcSWcVF/CWnuugodfVYRCUwvoBefweL9HzB96OiKEhsx78V5WbUxbJqlizMX869Qg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
   yuku-parser@0.19.0:
     resolution: {integrity: sha512-XrBh9ZiQK5mJVRxZBAvD6LwRyAYrK3MFtH3+onyuxFL5hFD44EC3QOmIC1FjTj6H2MMwq46/NAI+NZxLZPZgxg==}
     engines: {node: '>=14.18.0'}
+    deprecated: 'Yuku is now one package with one core. Use "yuku" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes.'
 
 snapshots:
 
@@ -1518,12 +1537,12 @@ snapshots:
     dependencies:
       '@enonic-types/core': 8.1.4
 
-  '@enonic/ui-kit@0.7.0(@enonic/ui@1.7.1(@radix-ui/react-slot@1.5.0(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0))(@types/react@19.3.3)(neverthrow@8.2.0)(preact@10.29.8)':
+  '@enonic/ui-kit@0.7.0(@enonic/ui@1.7.1(@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0))(@types/react@19.3.3)(neverthrow@8.2.0)(preact@10.29.8)':
     dependencies:
-      '@enonic/ui': 1.7.1(@radix-ui/react-slot@1.5.0(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0)
+      '@enonic/ui': 1.7.1(@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0)
       '@enonic/ui-types': 0.7.0
       '@enonic/ui-utils': 0.7.0(neverthrow@8.2.0)
-      lucide-react: 1.86.0(@types/react@19.3.3)
+      lucide-react: 1.89.0(@types/react@19.3.3)
     optionalDependencies:
       preact: 10.29.8
     transitivePeerDependencies:
@@ -1538,13 +1557,13 @@ snapshots:
     optionalDependencies:
       neverthrow: 8.2.0
 
-  '@enonic/ui@1.7.1(@radix-ui/react-slot@1.5.0(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0)':
+  '@enonic/ui@1.7.1(@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3))(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)(tw-animate-css@1.4.0)':
     dependencies:
-      '@radix-ui/react-slot': 1.5.0(@types/react@19.3.3)
+      '@radix-ui/react-slot': 1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)
       class-variance-authority: 0.7.1
       clsx: 2.1.1
       focus-trap-react: 12.0.4(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)
-      lucide-react: 1.86.0(@types/react@19.3.3)
+      lucide-react: 1.89.0(@types/react@19.3.3)
       tailwind-merge: 3.7.0
     optionalDependencies:
       tw-animate-css: 1.4.0
@@ -1698,15 +1717,24 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@radix-ui/react-compose-refs@1.1.5(@types/react@19.3.3)':
+  '@radix-ui/react-compose-refs@1.1.7(@types/react@19.3.3)':
     optionalDependencies:
       '@types/react': 19.3.3
 
-  '@radix-ui/react-slot@1.5.0(@types/react@19.3.3)':
+  '@radix-ui/react-slot@1.5.3(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)':
     dependencies:
-      '@radix-ui/react-compose-refs': 1.1.5(@types/react@19.3.3)
+      '@radix-ui/react-compose-refs': 1.1.7(@types/react@19.3.3)
+      '@radix-ui/utils': 0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)
     optionalDependencies:
       '@types/react': 19.3.3
+    transitivePeerDependencies:
+      - '@types/react-dom'
+      - react-dom
+
+  '@radix-ui/utils@0.0.5(@types/react-dom@19.3.0(@types/react@19.3.3))(@types/react@19.3.3)':
+    optionalDependencies:
+      '@types/react': 19.3.3
+      '@types/react-dom': 19.3.0(@types/react@19.3.3)
 
   '@rollup/rollup-linux-x64-gnu@4.62.2':
     optional: true
@@ -2197,7 +2225,7 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
-  lucide-react@1.86.0(@types/react@19.3.3):
+  lucide-react@1.89.0(@types/react@19.3.3):
     optionalDependencies:
       '@types/react': 19.3.3
 
