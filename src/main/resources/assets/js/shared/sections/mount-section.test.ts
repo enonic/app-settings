@@ -1,5 +1,5 @@
 import type { RoutedHost, Unmount } from '@enonic/ui-types';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { mountSection, type MountSectionOptions } from './mount-section';
 

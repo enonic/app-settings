@@ -1,5 +1,5 @@
 import { hasRole } from '/lib/xp/auth';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { ADMIN_ROLE, isAdmin } from './auth';
 

@@ -1,5 +1,5 @@
 import type { ApiUrlParams, Csp } from '@enonic-types/lib-portal';
-import { vi } from 'vitest';
+import { vi } from 'vite-plus/test';
 
 export const apiUrl = vi.fn<(params: ApiUrlParams) => string>();
 export const csp = vi.fn<() => Csp>();

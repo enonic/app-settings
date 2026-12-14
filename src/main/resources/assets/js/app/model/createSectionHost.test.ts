@@ -1,6 +1,6 @@
 import type { ResolvedTheme } from '@enonic/ui-types';
 import { atom } from 'nanostores';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 const router = vi.hoisted(() => {
   const resolved = new Set<() => void>();

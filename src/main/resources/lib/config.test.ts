@@ -3,7 +3,7 @@ import { extensionUrl } from '/lib/xp/admin';
 import { hasRole } from '/lib/xp/auth';
 import { getPhrases } from '/lib/xp/i18n';
 import { apiUrl } from '/lib/xp/portal';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { getConfig, serializeConfig, type ToolConfig } from './config';
 

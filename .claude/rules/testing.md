@@ -23,7 +23,7 @@ Arrange-act-assert, `describe` per unit, `it` naming the observable behaviour in
 `it('does not call back on subscribe')`, not `it('should not …')`.
 
 ```ts
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 describe('requestJson', () => {
   it('fails with the server-supplied message on an error status', async () => {
@@ -40,7 +40,7 @@ describe('requestJson', () => {
 
 ## Mocking
 
-- `vi` from vitest, and `vi.restoreAllMocks()` in `afterEach` whenever a global was replaced.
+- `vi` from `vite-plus/test`, and `vi.restoreAllMocks()` in `afterEach` whenever a global was replaced.
 - XP libs resolve to the doubles in `src/test/mocks/` through the `test.alias` block in
   `vite.config.ts`. A new XP lib needs its double added there before any server test can import it.
 - A module with heavy neighbours is mocked at its imports, as `createSectionHost.test.ts` mocks the

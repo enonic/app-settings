@@ -1,6 +1,6 @@
 import { sendToTopic } from '/lib/xp/admin';
 import { listener } from '/lib/xp/event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { initApplications } from './applications';
 

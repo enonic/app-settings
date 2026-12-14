@@ -1,6 +1,6 @@
 import { csp } from '/lib/xp/portal';
 import type { Csp } from '@enonic-types/lib-portal';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { applyContentSecurityPolicy } from './csp';
 

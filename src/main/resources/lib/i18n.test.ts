@@ -1,5 +1,5 @@
 import { getPhrases, getSupportedLocales } from '/lib/xp/i18n';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import {
   BUNDLES,

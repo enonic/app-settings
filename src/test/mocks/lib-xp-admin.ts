@@ -1,5 +1,5 @@
 import type { ExtensionUrlParams, SetTopicParams } from '@enonic-types/lib-admin';
-import { vi } from 'vitest';
+import { vi } from 'vite-plus/test';
 
 export const extensionUrl = vi.fn<(params: ExtensionUrlParams) => string>();
 

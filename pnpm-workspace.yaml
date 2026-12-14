@@ -1,13 +1,14 @@
-# ! No catalog: Dependabot writes a lockfile that a `catalog:` specifier cannot satisfy —
-# dependabot-core#12244 — so the three versions live in package.json, where it updates them
-# correctly, and `$name` keeps the overrides on whatever is pinned there. The one it does not
-# update is the `vite` alias, which has to be bumped by hand to the core build `vite-plus` depends
-# on — its version encodes the bundled Vite (`8.3.8000` for Vite 8.3.8), not the `vite-plus`
-# version; `npm view vite-plus@<version> dependencies.vite` prints it. pnpm cannot derive it:
-# `$name` does not interpolate into an alias spec, and a range floats off the CLI.
-overrides:
-  vite: '$vite'
-  vitest: '$vitest'
+# ! Only `vite-plus` is pinned. It depends on exact versions of the Vite core
+# (`vite: npm:@voidzero-dev/vite-plus-core@<version>`) and of Vitest, so both come from it and
+# move with it. Do not add a root `vite` alias, a root `vitest` or overrides for them: Dependabot
+# does not rewrite the `npm:` alias and moves `vitest` past the version `vite-plus` pins, so every
+# copy of these versions here drifts. Tests import from `vite-plus/test`.
+# Plugins that need `vite` (e.g. `@tailwindcss/vite`) find the core through the pnpm hidden hoist
+# (`node_modules/.pnpm/node_modules/vite`), so keep the default `hoist-pattern`, and root code must
+# import from `vite-plus`, not `vite`. `src/test/toolchain.test.ts` fails when the real Vite
+# enters the lockfile or the root pins come back.
+# No catalog: Dependabot writes a lockfile that a `catalog:` specifier cannot satisfy —
+# dependabot-core#12244.
 # react/react-dom are aliased to preact/compat, so never install the real
 # packages when a lib (e.g. @tanstack/react-router) declares them as peers.
 autoInstallPeers: false
