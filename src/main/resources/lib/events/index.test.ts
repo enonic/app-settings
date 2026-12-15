@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 
 import { setTopic } from '/lib/xp/admin';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { HUB_TOPICS } from '../../assets/js/shared/admin-events';
 import { init } from './index';

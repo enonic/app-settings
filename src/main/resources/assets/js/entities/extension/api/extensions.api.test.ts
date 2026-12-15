@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { $config, setConfig, type ToolConfig } from '../../../shared/config';
 import { fetchSectionExtensions } from './extensions.api';

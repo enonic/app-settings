@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { MENU_LOADER_SCRIPT_ID, menuLoaderSrc, syncMenuPanel } from './menu';
 

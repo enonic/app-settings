@@ -1,5 +1,5 @@
 import { err, ok } from 'neverthrow';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vite-plus/test';
 
 import { AppError } from '../../../shared/api';
 import type { SectionExtension } from './extension.types';
