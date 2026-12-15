@@ -27,7 +27,7 @@ jobs:
           echo "previous_release_tag=$PREVIOUS_RELEASE_TAG" >> "$GITHUB_OUTPUT"
 
       - name: Generate release notes
-        uses: enonic/release-tools/generate-changelog@0f66581d7cd9fe611783d9104aac20867832ee52 # master @ 2026-07-01
+        uses: enonic/release-tools/generate-changelog@9b3215abf5fbb9aa671b7a27f06a8fcbaa4cfbce # master @ 2026-07-01
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PREVIOS_RELEASE_TAG: ${{ steps.get_previous_release_tag.outputs.previous_release_tag }}
