@@ -26,21 +26,73 @@ vi.mock('../../shared/i18n', () => ({ i18n: (key: string) => key }));
 const stack = vi.hoisted(() => ({ notify: vi.fn(), dismiss: vi.fn() }));
 vi.mock('../../shared/notifications', () => ({ notifications: { notify: stack.notify } }));
 
-import { startConnectionNotices } from './connection-notices';
+import { lossDelay, startConnectionNotices } from './connection-notices';
 
 let stop: () => void;
 
 beforeEach(() => {
   vi.useFakeTimers();
+  vi.stubGlobal('window', new EventTarget());
   stack.notify.mockReturnValue(stack.dismiss);
   stop = startConnectionNotices();
+  // Past the arrival grace: the page is in use.
+  vi.advanceTimersByTime(5000);
 });
 
 afterEach(() => {
   stop();
+  vi.unstubAllGlobals();
   vi.useRealTimers();
   stack.notify.mockReset();
   stack.dismiss.mockClear();
+});
+
+describe('lossDelay', () => {
+  it('lasts the rest of the five seconds after the page appeared', () => {
+    expect(lossDelay(0)).toBe(5000);
+    expect(lossDelay(1500)).toBe(3500);
+  });
+
+  it('is never under a second', () => {
+    expect(lossDelay(4500)).toBe(1000);
+    expect(lossDelay(60_000)).toBe(1000);
+  });
+});
+
+describe('a connection down as the page appears', () => {
+  it('is reported on a first load once five seconds have passed', () => {
+    stop();
+    stop = startConnectionNotices();
+
+    hub.report(false);
+    vi.advanceTimersByTime(4999);
+    expect(stack.notify).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1);
+    expect(stack.notify).toHaveBeenCalledWith('error', 'connection.lost', { autoHide: false });
+  });
+
+  it('is given the same five seconds after a restore from the back/forward cache', () => {
+    window.dispatchEvent(new Event('pageshow'));
+
+    hub.report(false);
+    vi.advanceTimersByTime(4999);
+    expect(stack.notify).not.toHaveBeenCalled();
+
+    vi.advanceTimersByTime(1);
+    expect(stack.notify).toHaveBeenCalledWith('error', 'connection.lost', { autoHide: false });
+  });
+
+  it('is not reported when the socket is back within the five seconds', () => {
+    window.dispatchEvent(new Event('pageshow'));
+
+    hub.report(false);
+    vi.advanceTimersByTime(2000);
+    hub.report(true);
+    vi.advanceTimersByTime(10_000);
+
+    expect(stack.notify).not.toHaveBeenCalled();
+  });
 });
 
 describe('a lost connection', () => {
