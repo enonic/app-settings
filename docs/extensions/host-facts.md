@@ -62,7 +62,9 @@ design; this is what stands. `provider-facts.md` is the other side of the bounda
   `items: []`, and every mount goes with it.
 - A hub connection lost for over a second raises `connection.lost`, taken down when the socket is
   back; an ended session raises `connection.sessionEnded` for good, with a reload
-  (`app/model/connection-notices.ts`). Both are the shell's own toasts, owned by no section.
+  (`app/model/connection-notices.ts`). Both are the shell's own toasts, owned by no section. For
+  five seconds after the page appears (load or `pageshow`) a loss is held back: the shared worker
+  may still be in its reconnect backoff.
 - With nothing to mount the content area carries the state itself (`emptyReason` in `AppShell`,
   `widgets/sections-empty/`): `sections.empty` where discovery answered with no section — plus
   `sections.empty.hint` for a visitor who is not `system.admin` — and `sections.failed` where it could
